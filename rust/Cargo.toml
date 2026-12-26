@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/rt-core", "crates/rt-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT"
+
+# §5.1 全局工程规范 —— 硬约束
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+arithmetic_side_effects = "deny"
+cast_possible_truncation = "deny"
+
+[profile.dev.package.rt-core]
+# Debug Xcode 构建直接链接 rust/target/debug/librt_ffi.a。
+# 若实时核以 opt-level=0 编译，单次 512 帧 AUHAL 回调会消耗约 21M 条指令（4.7–5.4ms），
+# 在蓝牙双流全景播放下直接触发 Core Audio overload 跳过周期并产生音爆。
+opt-level = 3
+
+[profile.dev.package.rt-ffi]
+opt-level = 3
+
+[profile.release]
+panic = "abort"
+lto = "fat"
+codegen-units = 1
+# 崩溃报告需要符号（若需独立 dSYM，可在打包脚本中对产物运行 dsymutil）
+debug = 1

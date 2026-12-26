@@ -1,0 +1,43 @@
+# cbindgen 配置（Phase 8 T8.1 用；Phase 0–8 期间输出只进 build/generated-include/）
+#
+# Apple 类型 include 与 module.modulemap 必须原样保留，因此这里固定 include 前言。
+language = "C"
+include_guard = "RT_FFI_GENERATED_H"
+pragma_once = true
+autogen_warning = "/* 由 cbindgen 生成。不要手工编辑；权威头文件在 include/ */"
+header = """
+#include <stdbool.h>
+#include <stdint.h>
+#include <CoreAudio/CoreAudioTypes.h>
+"""
+include_version = false
+sys_includes = ["stdbool.h", "stdint.h"]
+
+[export]
+prefix = ""
+include = ["ypq_"]
+exclude = [
+  "ypq_capture_fanout_visit_current_snapshot_for_testing",
+  "ypq_capture_fanout_snapshot_visitor",
+  "mach_absolute_time",
+]
+
+[export.rename]
+
+[fn]
+args = "horizontal"
+rename_args = "none"
+
+[struct]
+derive_eq = false
+derive_neq = false
+derive_lt = false
+derive_lte = false
+derive_gt = false
+derive_gte = false
+
+[parse]
+parse_deps = false
+include = []
+
+[layout]

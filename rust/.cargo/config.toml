@@ -1,0 +1,7 @@
+[build]
+# T0.4：rt-ffi 只编 macOS 切片。iOS 伴侣端零处 import RealtimeCore，
+# 且 CaptureFanout.h 含 macOS 专属 <CoreAudio/CoreAudioTypes.h>。
+# 注意：不要把 `-C panic=abort` 放进 rustflags —— 它会污染 `cargo test`
+# 的测试 harness。panic=abort 由 workspace 的 [profile.release] 负责。
+target-dir = "target"
+

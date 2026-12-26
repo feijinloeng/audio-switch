@@ -1,0 +1,24 @@
+.DS_Store
+.swiftpm/
+.build/
+xcuserdata/
+*.xcuserstate
+
+# 构建与打包产物
+out/
+dist/
+rust/target/
+*.dmg
+*.dmg.sha256
+
+# XcodeGen 生成（project.yml → xcodegen generate）
+音频切换.xcodeproj/
+
+# 本地敏感文件与证书（防误提交）
+.env
+.env.*
+*.p12
+*.cer
+*.key
+*.pem
+*.mobileprovision

@@ -1,0 +1,22 @@
+[package]
+name = "rt-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "音频切换 · 实时 DSP 核心 C ABI 导出层"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[features]
+test-support = ["rt-core/test-support"]
+
+[lints]
+workspace = true
+
+[dependencies]
+rt-core = { path = "../rt-core" }
+
+[dev-dependencies]
+objc2-core-audio-types = "0.3"

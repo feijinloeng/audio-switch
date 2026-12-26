@@ -1,0 +1,22 @@
+[package]
+name = "rt-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "音频切换 · 实时 DSP 核心（纯 Rust，无 C/C++）"
+
+[lints]
+workspace = true
+
+[dependencies]
+# §5.2.4：AudioBufferList 从 objc2-core-audio-types 引入，不手写
+objc2-core-audio-types = "0.3"
+loom = { version = "0.7", optional = true }
+
+[features]
+# Loom 并发内存序验证：cargo test -p rt-core --features loom
+# 打开后 crate::sync 里的原子量换成 loom 版；生产构建永不开启。
+loom = ["dep:loom"]
+test-support = []
+default = []

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞私密报告
+    url: https://github.com/feijinloeng/audio-switch/blob/main/SECURITY.md
+    about: 安全或隐私漏洞请勿直接开公开 Issue
+  - name: 使用文档与常见问题
+    url: https://github.com/feijinloeng/audio-switch/blob/main/README.md
+    about: 提问前可先查阅权限说明与常见问题
