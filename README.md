@@ -102,15 +102,10 @@ flowchart TD
 3. 双击打开 DMG，将 **音频切换.app** 拖入 **Applications（应用程序）** 文件夹。
 4. 从「应用程序」或 Spotlight 启动 **音频切换**，应用图标将出现在屏幕顶部菜单栏。
 
-> [!NOTE]
-> **关于首次打开时的 macOS 安全提示（未公证说明）**
+> [!TIP]
+> **已通过 Apple 公证（Notarized Developer ID）**
 >
-> 开源 Release 安装包使用 **ad-hoc 本地签名**，未使用付费 Apple Developer ID 进行公证。首次打开时 macOS 可能会提示无法验证开发者。你可以通过以下任一方式允许运行：
-> - **系统设置方式**：尝试打开一次后，前往 **系统设置 → 隐私与安全性**，在底部点击 **“仍要打开”**。
-> - **终端方式**：执行以下命令移除下载隔离属性后正常打开：
->   ```sh
->   xattr -cr /Applications/音频切换.app
->   ```
+> GitHub Releases 提供的官方 `AudioSwitch-v1.0.0-arm64.dmg` 已使用 Developer ID 证书签名并完成 **Apple 公证与票据装订（Staple）**，支持直接拖拽安装并打开，无需手动绕过 Gatekeeper。
 >
 > 若你更倾向于自行审计代码并本地编译，请参见下文[从源码构建与测试](#从源码构建与测试)。
 
@@ -187,9 +182,17 @@ cargo test -p rt-core --features loom
 
 ## 打包 DMG
 
-仓库提供开箱即用的 Release 打包脚本（使用 Release 编译、ad-hoc 签名并通过 `hdiutil` 生成包含 `/Applications` 快捷方式的压缩 DMG 与 SHA-256 校验文件）：
+仓库提供开箱即用的 Release 打包脚本（默认使用 ad-hoc 签名并通过 `hdiutil` 生成包含 `/Applications` 快捷方式的压缩 DMG 与 SHA-256 校验文件）：
 
 ```sh
+./scripts/package-dmg.sh
+```
+
+若本机已安装 `Developer ID Application` 证书并配置 `notarytool` 钥匙串凭据，可通过环境变量直接完成签名、Apple 公证、票据装订与 Gatekeeper 验收：
+
+```sh
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
+NOTARY_PROFILE="audio-switch-notary" \
 ./scripts/package-dmg.sh
 ```
 

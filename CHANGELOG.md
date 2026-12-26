@@ -18,4 +18,5 @@
 - 100% 本地运行，启用 App Sandbox 与 Hardened Runtime，未申请网络权限，不含任何遥测、分析或云同步逻辑。
 - 设置文件采用 `O_NOFOLLOW | O_NONBLOCK` 常规文件读取与 `0600` 权限原子写入，损坏文件自动隔离，高版本 schema 自动只读保护。
 - 开源许可证统一为 MIT License；Bundle ID 迁移为 `io.github.feijinloeng.audioswitch`；隐私政策链接指向仓库内 `PRIVACY.md`。
-- 新增 `scripts/package-dmg.sh` 打包脚本，提供 Release（arm64）DMG 安装包及 SHA-256 校验文件。
+- 新增 `scripts/package-dmg.sh` 打包脚本，支持 Release（arm64）DMG 打包、Developer ID 签名、Apple 公证与票据装订（Staple）及 SHA-256 校验文件生成。
+- 官方 `v1.0.0` Release 安装包已完成 Developer ID 签名、Apple 公证与票据装订，支持双击即用。

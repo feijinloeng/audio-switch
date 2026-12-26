@@ -23,4 +23,4 @@
 - **沙盒与加固运行时**：启用 App Sandbox（`com.apple.security.app-sandbox`）与 Hardened Runtime；除 `com.apple.security.device.audio-input` 外不申请多余权限，未申请网络权限。
 - **Rust 实时核硬约束**：`rust/Cargo.toml` 全局禁用 `unsafe_op_in_unsafe_fn`、`unused_must_use`、`unwrap_used`、`expect_used`、`indexing_slicing`、`panic`、`arithmetic_side_effects` 与 `cast_possible_truncation`，并配套 Loom 并发测试、零分配测试与浸泡测试。
 - **安全文件读写**：持久化模块（`Settings/AtomicJSONFile.swift`）使用 `O_NOFOLLOW | O_NONBLOCK` 阻止符号链接跟随与特殊文件阻塞，限制最大读取体积（默认 4 MB），并以 `0600` 权限原子写入。
-- **开源构建与签名透明**：GitHub Releases 提供的 `.dmg` 由当前公开源码构建，附带 SHA-256 校验值；由于暂未使用付费 Apple Developer ID 签名公证，安装包采用 ad-hoc 本地签名。用户可随时对比源码自行编译验证。
+- **签名与公证验证**：GitHub Releases 提供的官方 `.dmg` 已使用 Developer ID Application 证书签名（开启 Hardened Runtime 与安全时间戳），并通过 **Apple 公证（Notarization）与票据装订（Staple）**，附带 SHA-256 校验值；用户可通过 `spctl -a -vvv -t open --context context:primary-signature AudioSwitch-v1.0.0-arm64.dmg` 验证，也可随时对比源码自行编译。
